@@ -7,13 +7,13 @@
 <title>Oficina de estandartes</title>
 <meta name="claude:search" content="Editor de estandartes de clã no estilo Minecraft Bedrock, feito para celular. O jogador escolhe um modelo, a cor de fundo e até 6 camadas tocando em miniaturas dos padrões, recebe um código curto para colar no servidor e uma receita passo a passo para o tear. Visual escuro de pedra com o estandarte pixelado em destaque e uma barra fixa com voltar, avançar e copiar, parecido com um criador de bandeiras ou gerador de banners.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#16181b;--panel:#202328;--panel2:#2a2e34;--line:#3a3f47;--ink:#eceae4;--mute:#a7abb2;--acc:#8fd14f;--accink:#14210a;--gold:#e8c15a}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-h1,h2{font-family:"Pixelify Sans",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1,h2{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
 h1{font-size:clamp(26px,4.5vw,44px)}
 h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px}
 h3{font-size:15px;font-weight:600;margin:0 0 10px;color:var(--mute)}
@@ -24,7 +24,7 @@ header p{margin:6px 0 0;color:var(--mute);max-width:60ch;font-size:15px}
 .main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,3vw,36px);align-items:start}
 .stage{background:linear-gradient(#1d2a44,#2c3d5c 72%,#3f6a2c 72%,#35591f);border-radius:16px;padding:18px 12px 0;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
 .stage canvas{height:min(56vh,440px);aspect-ratio:26/48;image-rendering:pixelated;display:block}
-.stage .nm{position:absolute;top:10px;left:14px;right:14px;font-family:"Pixelify Sans",sans-serif;font-size:19px;text-shadow:0 2px 0 #0009;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stage .nm{position:absolute;top:10px;left:14px;right:14px;font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:19px;text-shadow:0 2px 0 #0009;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(min-width:861px){.stage{position:sticky;top:14px}}
 @media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.stage canvas{height:min(42vh,330px)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
@@ -48,7 +48,7 @@ input{background:var(--panel2);border:1px solid var(--line);border-radius:10px;m
 .lh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:6px}
 .lh .sel{display:flex;align-items:center;gap:10px;background:none;border:0;text-align:left;padding:4px 6px;min-height:52px}
 .lh .sel canvas{width:20px;height:40px;image-rendering:pixelated;border-radius:3px;flex:none}
-.lh .n{font-family:"Pixelify Sans",sans-serif;color:var(--mute);width:16px;flex:none}
+.lh .n{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--mute);width:16px;flex:none}
 .lh .t{display:flex;flex-direction:column;line-height:1.25;min-width:0}
 .lh .t b{font-weight:600;overflow-wrap:break-word}
 @media(max-width:400px){.lh .bt button{width:38px}.lh .sel{gap:8px;padding:4px}}
@@ -67,7 +67,7 @@ input{background:var(--panel2);border:1px solid var(--line);border-radius:10px;m
 .codeband{background:var(--acc);color:var(--accink)}
 .cgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(14px,3vw,36px);align-items:end}
 @media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
-.code{font-family:"Pixelify Sans",monospace;font-size:clamp(28px,7vw,56px);line-height:1;letter-spacing:.03em;overflow-wrap:anywhere;margin:2px 0 14px;user-select:all}
+.code{font-family:"JetBrains Mono",Consolas,monospace;font-weight:700;font-size:clamp(24px,6.5vw,52px);line-height:1.1;letter-spacing:0;overflow-wrap:anywhere;margin:2px 0 14px;user-select:all}
 .codeband button{background:#ffffffb8;border-color:#14210a55;color:var(--accink);flex:1 1 140px}
 .codeband button.pri{background:var(--accink);color:var(--acc);border-color:var(--accink)}
 .codeband input{background:#ffffffd8;color:var(--accink);border-color:#14210a55}
@@ -76,20 +76,20 @@ input{background:var(--panel2);border:1px solid var(--line);border-radius:10px;m
 .msg{font-size:14px;min-height:20px;margin:6px 0 0;font-weight:600}
 .mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:22px}
 .mat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;font-size:15px}
-.mat b{font-family:"Pixelify Sans",sans-serif;font-size:22px;min-width:28px}
+.mat b{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:22px;min-width:28px}
 .mat i{width:18px;height:18px;border-radius:5px;flex:none;border:2px solid #0006}
 .mat.warn{border-color:var(--gold)}
 ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
 ol.steps li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
 ol.steps canvas{width:44px;aspect-ratio:26/48;image-rendering:pixelated;background:#2c3d5c;border-radius:6px}
-ol.steps .k{font-family:"Pixelify Sans",sans-serif;color:var(--acc);font-size:15px}
+ol.steps .k{font-family:"Space Grotesk",sans-serif;font-weight:700;color:var(--acc);font-size:15px}
 ol.steps p{margin:2px 0 0;font-size:15px}
 ol.steps .it{display:inline-block;margin-top:6px;font-size:13px;color:#14100a;background:var(--gold);border-radius:6px;padding:1px 7px;font-weight:600}
 footer{color:var(--mute);font-size:14px}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#101214f2;border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));backdrop-filter:blur(6px)}
 .bar .in{max-width:1180px;margin:0 auto;display:flex;gap:8px;align-items:center}
 .bar canvas{width:22px;height:40px;image-rendering:pixelated;flex:none}
-.bar .c{flex:1;font-family:"Pixelify Sans",monospace;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .c{flex:1;font-family:"JetBrains Mono",Consolas,monospace;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bar button{padding:0 12px;display:flex;align-items:center;gap:6px}
 .bar button .k{font-size:13px;color:var(--mute)}
 .bar button:disabled{opacity:.4}
