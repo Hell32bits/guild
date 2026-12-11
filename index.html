@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#16181b">
+<title>Oficina de estandartes</title>
+<meta name="claude:search" content="Editor de estandartes de clã no estilo Minecraft Bedrock, feito para celular. O jogador escolhe um modelo, a cor de fundo e até 6 camadas tocando em miniaturas dos padrões, recebe um código curto para colar no servidor e uma receita passo a passo para o tear. Visual escuro de pedra com o estandarte pixelado em destaque e uma barra fixa com voltar, avançar e copiar, parecido com um criador de bandeiras ou gerador de banners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16181b;--panel:#202328;--panel2:#2a2e34;--line:#3a3f47;--ink:#eceae4;--mute:#a7abb2;--acc:#8fd14f;--accink:#14210a;--gold:#e8c15a}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+h1,h2{font-family:"Pixelify Sans",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0}
+h1{font-size:clamp(26px,4.5vw,44px)}
+h2{font-size:clamp(22px,3vw,30px);margin-bottom:14px}
+h3{font-size:15px;font-weight:600;margin:0 0 10px;color:var(--mute)}
+.band{padding-block:clamp(16px,3vw,44px);padding-left:max(4vw,14px,env(safe-area-inset-left,0px));padding-right:max(4vw,14px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+header.band{padding-bottom:6px}
+header p{margin:6px 0 0;color:var(--mute);max-width:60ch;font-size:15px}
+.main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,3vw,36px);align-items:start}
+.stage{background:linear-gradient(#1d2a44,#2c3d5c 72%,#3f6a2c 72%,#35591f);border-radius:16px;padding:18px 12px 0;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
+.stage canvas{height:min(56vh,440px);aspect-ratio:26/48;image-rendering:pixelated;display:block}
+.stage .nm{position:absolute;top:10px;left:14px;right:14px;font-family:"Pixelify Sans",sans-serif;font-size:19px;text-shadow:0 2px 0 #0009;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(min-width:861px){.stage{position:sticky;top:14px}}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.stage canvas{height:min(42vh,330px)}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px}
+.card+.card{margin-top:12px}
+button,select,input{font:inherit;font-size:16px;color:var(--ink)}
+button{background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+button.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+input{background:var(--panel2);border:1px solid var(--line);border-radius:10px;min-height:46px;padding:0 12px;width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 6px;margin:0 -2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 10px;min-width:76px;font-size:14px}
+.chip canvas{width:26px;height:48px;image-rendering:pixelated}
+.sws{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.sw{aspect-ratio:1;min-height:36px;border-radius:9px;border:2px solid #0006;padding:0;width:100%}
+.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+.ly{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:var(--panel2);overflow:hidden}
+.ly.on{border-color:var(--acc)}
+.lh{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px;padding:6px}
+.lh .sel{display:flex;align-items:center;gap:10px;background:none;border:0;text-align:left;padding:4px 6px;min-height:52px}
+.lh .sel canvas{width:20px;height:40px;image-rendering:pixelated;border-radius:3px;flex:none}
+.lh .n{font-family:"Pixelify Sans",sans-serif;color:var(--mute);width:16px;flex:none}
+.lh .t{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.lh .t b{font-weight:600;overflow-wrap:break-word}
+@media(max-width:400px){.lh .bt button{width:38px}.lh .sel{gap:8px;padding:4px}}
+.lh .t small{color:var(--mute);font-size:13px}
+.lh .bt{display:flex;gap:4px}
+.lh .bt button{width:42px;padding:0;font-size:18px}
+.ed{padding:4px 12px 14px;border-top:1px solid var(--line)}
+.ed h4{font-size:14px;font-weight:600;color:var(--mute);margin:12px 0 8px}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
+.pg button{padding:6px 0;min-height:64px;display:flex;align-items:center;justify-content:center;border-radius:9px}
+.pg button[aria-pressed=true]{border-color:var(--acc);outline:2px solid var(--acc)}
+.pg canvas{width:22px;height:44px;image-rendering:pixelated}
+.pn{font-size:14px;color:var(--ink);margin:8px 0 0}
+.empty{color:var(--mute);padding:6px 0 10px;margin:0}
+.hint{font-size:14px;color:var(--mute);margin:10px 0 0}
+.codeband{background:var(--acc);color:var(--accink)}
+.cgrid{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:clamp(14px,3vw,36px);align-items:end}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.code{font-family:"Pixelify Sans",monospace;font-size:clamp(28px,7vw,56px);line-height:1;letter-spacing:.03em;overflow-wrap:anywhere;margin:2px 0 14px;user-select:all}
+.codeband button{background:#ffffffb8;border-color:#14210a55;color:var(--accink);flex:1 1 140px}
+.codeband button.pri{background:var(--accink);color:var(--acc);border-color:var(--accink)}
+.codeband input{background:#ffffffd8;color:var(--accink);border-color:#14210a55}
+.lbl{font-size:14px;margin:0 0 6px;font-weight:600}
+.cmd{font-family:ui-monospace,Consolas,monospace;font-size:15px;background:#14210a18;border-radius:10px;padding:10px 12px;margin:0 0 10px;overflow-wrap:anywhere;user-select:all}
+.msg{font-size:14px;min-height:20px;margin:6px 0 0;font-weight:600}
+.mats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-bottom:22px}
+.mat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;gap:10px;align-items:center;font-size:15px}
+.mat b{font-family:"Pixelify Sans",sans-serif;font-size:22px;min-width:28px}
+.mat i{width:18px;height:18px;border-radius:5px;flex:none;border:2px solid #0006}
+.mat.warn{border-color:var(--gold)}
+ol.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+ol.steps li{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+ol.steps canvas{width:44px;aspect-ratio:26/48;image-rendering:pixelated;background:#2c3d5c;border-radius:6px}
+ol.steps .k{font-family:"Pixelify Sans",sans-serif;color:var(--acc);font-size:15px}
+ol.steps p{margin:2px 0 0;font-size:15px}
+ol.steps .it{display:inline-block;margin-top:6px;font-size:13px;color:#14100a;background:var(--gold);border-radius:6px;padding:1px 7px;font-weight:600}
+footer{color:var(--mute);font-size:14px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;background:#101214f2;border-top:1px solid var(--line);padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));backdrop-filter:blur(6px)}
+.bar .in{max-width:1180px;margin:0 auto;display:flex;gap:8px;align-items:center}
+.bar canvas{width:22px;height:40px;image-rendering:pixelated;flex:none}
+.bar .c{flex:1;font-family:"Pixelify Sans",monospace;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{padding:0 12px;display:flex;align-items:center;gap:6px}
+.bar button .k{font-size:13px;color:var(--mute)}
+.bar button:disabled{opacity:.4}
+@media(max-width:480px){.bar .c{display:none}.bar .in{justify-content:space-between}.bar button{flex:1;justify-content:center;padding:0 6px}.bar .lab{font-size:15px}}
+.toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;font-weight:600;z-index:6;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 28px);text-align:center}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}button:active{transform:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>Oficina de estandartes</h1>
+  <p>Monte o estandarte do clã, copie o comando para o servidor e siga a receita do tear.</p>
+</div></header>
+
+<section class="band" style="padding-top:12px"><div class="wrap main">
+  <div class="stage">
+    <div class="nm" id="nmShow">Hexodia</div>
+    <canvas id="big" width="26" height="48" aria-label="Prévia do estandarte"></canvas>
+  </div>
+  <div>
+    <div class="card">
+      <h3>Comece por um modelo</h3>
+      <div class="chips" id="presets"></div>
+    </div>
+    <div class="card">
+      <h3>Cor de fundo</h3>
+      <div class="sws" id="base"></div>
+    </div>
+    <div class="card">
+      <h3>Camadas <span id="cnt"></span></h3>
+      <div id="layers"></div>
+      <div class="row"><button class="pri" id="add" style="flex:1">+ Adicionar camada</button><button id="clear">Limpar</button></div>
+      <p class="hint">Toque numa camada para mudar o desenho e a cor. A de cima é aplicada primeiro, como no tear.</p>
+    </div>
+    <div class="card">
+      <label for="clan" class="lbl" style="display:block;color:var(--mute)">Nome do clã (só aparece na prévia)</label>
+      <input id="clan" maxlength="16" value="Hexodia" autocomplete="off">
+    </div>
+  </div>
+</div></section>
+
+<section class="band codeband" id="codigo"><div class="wrap cgrid">
+  <div>
+    <h2>Código do estandarte</h2>
+    <div class="code" id="code">MX1-</div>
+    <p class="lbl">Só o líder do clã registra o estandarte</p>
+    <p style="margin:0 0 12px;font-size:15px">No jogo: <b>/clan → Gerenciar clan → Estandarte do clan</b>, cole o código. Ou cole o comando abaixo no chat. O primeiro estandarte é grátis; trocar por outro custa 2000 do saldo do clã.</p>
+    <div class="cmd" id="cmd"></div>
+    <div class="row"><button class="pri" id="cpCode">Copiar código</button><button id="cpCmd">Copiar comando</button></div>
+  </div>
+  <div>
+    <p class="lbl"><label for="inCode">Já tem um código?</label></p>
+    <div class="row"><input id="inCode" placeholder="MX1-F2K9-0A7Q-R3" autocomplete="off" autocapitalize="characters" spellcheck="false" style="flex:1 1 180px"><button id="load" style="flex:0 0 auto">Carregar</button></div>
+    <p class="msg" id="ldMsg" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Receita e materiais</h2>
+  <p style="margin:-4px 0 14px;color:var(--mute);max-width:62ch">Com esses materiais no inventário, o líder faz o estandarte direto com <code>/clan estandarte pegar</code>, sem usar o tear. Quem preferir pode seguir os passos no tear.</p>
+  <div class="mats" id="mats"></div>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+
+<footer class="band" style="padding-top:0"><div class="wrap">Os desenhos aqui são aproximados; no jogo cada padrão pode ficar um pouco diferente. Corante branco, preto, azul e marrom também valem como farinha de osso, bolsa de tinta, lápis-lazúli e sementes de cacau.</div></footer>
+
+<div class="bar"><div class="in">
+  <canvas id="mini" width="26" height="48" aria-hidden="true"></canvas>
+  <div class="c" id="barCode"></div>
+  <button id="undo" aria-label="Voltar edição"><span aria-hidden="true">↶</span><span class="lab">Voltar</span><span class="k" id="nU"></span></button>
+  <button id="redo" aria-label="Avançar edição"><span aria-hidden="true">↷</span><span class="lab">Avançar</span><span class="k" id="nR"></span></button>
+  <button class="pri" id="cpBar"><span class="lab">Copiar</span></button>
+</div></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const COL=[
+ ['white','#F9FFFE','branco','branca'],['orange','#F9801D','laranja','laranja'],['magenta','#C74EBD','magenta','magenta'],['light_blue','#3AB3DA','azul-claro','azul-clara'],
+ ['yellow','#FED83D','amarelo','amarela'],['lime','#80C71F','verde-limão','verde-limão'],['pink','#F38BAA','rosa','rosa'],['gray','#474F52','cinza','cinza'],
+ ['light_gray','#9D9D97','cinza-claro','cinza-clara'],['cyan','#169C9C','ciano','ciano'],['purple','#8932B8','roxo','roxa'],['blue','#3C44AA','azul','azul'],
+ ['brown','#835432','marrom','marrom'],['green','#5E7C16','verde','verde'],['red','#B02E26','vermelho','vermelha'],['black','#1D1D21','preto','preta']];
+const cx=9.5,cy=19.5,A=Math.abs;
+const PAT=[
+ ['bo','Borda',(x,y)=>x<1||x>18||y<1||y>38],
+ ['cbo','Borda ondulada',(x,y)=>{const e=Math.min(x,19-x,y,39-y);return e<1||(e<2&&(x+y)%2==0)},'Padrão de estandarte: borda ondulada'],
+ ['bri','Tijolos',(x,y)=>y%4==0||(x+(Math.floor(y/4)%2)*4)%8==0,'Padrão de estandarte: tijolos'],
+ ['gra','Gradiente de cima',(x,y)=>1-y/39],
+ ['gru','Gradiente de baixo',(x,y)=>y/39],
+ ['ts','Faixa de cima',(x,y)=>y<13],
+ ['bs','Faixa de baixo',(x,y)=>y>=27],
+ ['ls','Faixa esquerda',(x,y)=>x<6],
+ ['rs','Faixa direita',(x,y)=>x>13],
+ ['cs','Faixa vertical',(x,y)=>A(x-cx)<3],
+ ['ms','Faixa horizontal',(x,y)=>A(y-cy)<3],
+ ['ss','Listras finas',(x,y)=>y>0&&y<39&&x%5>=1&&x%5<=2],
+ ['dls','Diagonal descendente',(x,y)=>A(x-(19-y*19/39))<2.2],
+ ['drs','Diagonal ascendente',(x,y)=>A(x-y*19/39)<2.2],
+ ['cr','Aspa (X)',(x,y)=>A(x-y*19/39)<1.6||A(x-(19-y*19/39))<1.6],
+ ['sc','Cruz',(x,y)=>A(x-cx)<1.6||A(y-cy)<1.6],
+ ['ld','Canto diagonal de cima',(x,y)=>y/39+x/19<1],
+ ['rud','Canto diagonal de baixo',(x,y)=>y/39+x/19>1],
+ ['vh','Metade esquerda',(x,y)=>x<10],
+ ['vhr','Metade direita',(x,y)=>x>=10],
+ ['hh','Metade de cima',(x,y)=>y<20],
+ ['hhb','Metade de baixo',(x,y)=>y>=20],
+ ['tl','Quadrado sup. esquerdo',(x,y)=>x<7&&y<14],
+ ['tr','Quadrado sup. direito',(x,y)=>x>12&&y<14],
+ ['bl','Quadrado inf. esquerdo',(x,y)=>x<7&&y>25],
+ ['br','Quadrado inf. direito',(x,y)=>x>12&&y>25],
+ ['tt','Triângulo de cima',(x,y)=>y<=10-A(x-cx)],
+ ['bt','Triângulo de baixo',(x,y)=>y>=29+A(x-cx)],
+ ['tts','Dentes de cima',(x,y)=>y<=4-A((x%5)-2)],
+ ['bts','Dentes de baixo',(x,y)=>y>=35+A((x%5)-2)],
+ ['mr','Losango',(x,y)=>A(x-cx)/7.5+A(y-cy)/12<=1],
+ ['mc','Círculo',(x,y)=>(x-cx)**2+(y-cy)**2<=17]];
+const PI=Object.fromEntries(PAT.map((p,i)=>[p[0],i]));
+const PRE=[
+ ['Hexodia',{b:15,l:[[PI.gru,14],[PI.mr,4],[PI.mc,15],[PI.tt,14],[PI.bo,4]]}],
+ ['Guerra',{b:14,l:[[PI.cr,15],[PI.bt,15],[PI.mc,14],[PI.bo,15],[PI.gra,15]]}],
+ ['Paz',{b:0,l:[[PI.sc,3],[PI.mc,0],[PI.mr,3],[PI.bo,3]]}],
+ ['Floresta',{b:13,l:[[PI.bts,12],[PI.ss,5],[PI.tt,13],[PI.gru,15],[PI.cbo,12]]}],
+ ['Mar',{b:11,l:[[PI.gru,9],[PI.bts,0],[PI.ms,3],[PI.mc,4],[PI.bo,11]]}],
+ ['Liso',{b:0,l:[]}]];
+const $=id=>document.getElementById(id);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+let st,hist=[],fut=[],open=-1;
+try{st=JSON.parse(localStorage.getItem('mxBanner'))}catch(e){}
+if(!st||typeof st.b!=='number'||!Array.isArray(st.l))st=clone(PRE[0][1]);
+const rgb=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+
+function cloth(s,upto,put,ox,oy){
+ const layers=s.l.slice(0,upto==null?6:upto);
+ for(let y=0;y<40;y++)for(let x=0;x<20;x++){
+  let c=rgb(COL[s.b][1]);
+  for(const [p,ci] of layers){let a=PAT[p][2](x,y);a=a===true?1:a===false?0:Math.max(0,Math.min(1,a));if(a>0){const k=rgb(COL[ci][1]);c=c.map((v,i)=>v*(1-a)+k[i]*a)}}
+  const sh=1-0.07*(Math.sin((x+1)/20*Math.PI*3)+1)/2-(x==0||x==19?0.1:0);
+  put(x+ox,y+oy,c.map(v=>Math.round(v*sh)))}}
+function paint(cv,s,upto){
+ const g=cv.getContext('2d'),W=cv.width,im=g.createImageData(W,cv.height),d=im.data;
+ const put=(x,y,c)=>{const k=(y*W+x)*4;d[k]=c[0];d[k+1]=c[1];d[k+2]=c[2];d[k+3]=255};
+ if(W===26){for(let x=0;x<26;x++){put(x,1,[122,90,52]);put(x,2,[92,66,38])}
+  for(let y=3;y<48;y++){put(12,y,[122,90,52]);put(13,y,[92,66,38])}
+  cloth(s,upto,put,3,3)}else cloth(s,upto,put,0,0);
+ g.putImageData(im,0,0)}
+
+const AL='0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+function encode(s){
+ let bits=s.b.toString(2).padStart(4,'0')+s.l.length.toString(2).padStart(3,'0');
+ for(const [p,c] of s.l)bits+=p.toString(2).padStart(5,'0')+c.toString(2).padStart(4,'0');
+ while(bits.length%5)bits+='0';
+ let ch='';for(let i=0;i<bits.length;i+=5)ch+=AL[parseInt(bits.substr(i,5),2)];
+ let sum=0;[...ch].forEach((c,i)=>sum+=(i+1)*AL.indexOf(c));ch+=AL[sum%32];
+ return 'MX1-'+ch.match(/.{1,4}/g).join('-')}
+function decode(str){
+ let t=String(str).toUpperCase().replace(/^\s*\/?CLAN\s+(ESTANDARTE|BANNER)\s+/,'').replace(/[\s-]/g,'').replace(/O/g,'0').replace(/[IL]/g,'1');
+ if(!t.startsWith('MX1'))return'O código precisa começar com MX1.';
+ t=t.slice(3);
+ if(t.length<3||[...t].some(c=>AL.indexOf(c)<0))return'Esse código tem caracteres inválidos.';
+ const body=t.slice(0,-1);let sum=0;[...body].forEach((c,i)=>sum+=(i+1)*AL.indexOf(c));
+ if(AL[sum%32]!==t.slice(-1))return'Código incorreto: confira se não faltou ou trocou alguma letra.';
+ const bits=[...body].map(c=>AL.indexOf(c).toString(2).padStart(5,'0')).join('');
+ const b=parseInt(bits.substr(0,4),2),n=parseInt(bits.substr(4,3),2);
+ if(n>6||Math.ceil((7+9*n)/5)!==body.length)return'Código incorreto: tamanho não confere.';
+ const l=[];for(let i=0;i<n;i++){const o=7+i*9;l.push([parseInt(bits.substr(o,5),2),parseInt(bits.substr(o+5,4),2)])}
+ return{b,l}}
+
+let tt;
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+function commit(fn){const before=JSON.stringify(st);fn();if(JSON.stringify(st)===before){draw();return}hist.push(JSON.parse(before));if(hist.length>50)hist.shift();fut=[];draw()}
+function step(from,to,empty){if(!from.length){toast(empty);return}to.push(clone(st));st=from.pop();if(open>=st.l.length)open=-1;draw()}
+
+const one=(p,c)=>({b:7,l:[[p,c]]});
+function layersHtml(){
+ if(!st.l.length)return'<p class="empty">Sem camadas: o estandarte fica liso. Toque em adicionar.</p>';
+ return st.l.map(([p,c],i)=>`<div class="ly${i===open?' on':''}">
+  <div class="lh"><button class="sel" data-op="${i}" aria-expanded="${i===open}"><span class="n">${i+1}</span><canvas width="20" height="40" data-lp="${i}"></canvas><span class="t"><b>${PAT[p][1]}</b><small>${cap(COL[c][2])}${PAT[p][3]?' · precisa de item':''}</small></span></button>
+  <span class="bt"><button data-mv="${i}" data-d="-1" aria-label="Subir camada ${i+1}">↑</button><button data-mv="${i}" data-d="1" aria-label="Descer camada ${i+1}">↓</button><button data-rm="${i}" aria-label="Remover camada ${i+1}">✕</button></span></div>
+  ${i===open?`<div class="ed"><h4>Cor</h4><div class="sws">${COL.map((k,j)=>`<button class="sw" data-lc="${j}" style="background:${k[1]}" aria-label="Cor ${k[2]}" aria-pressed="${j===c}"></button>`).join('')}</div>
+  <h4>Desenho</h4><div class="pg">${PAT.map((q,j)=>`<button data-pp="${j}" aria-label="${q[1]}" aria-pressed="${j===p}"><canvas width="20" height="40" data-pt="${j}"></canvas></button>`).join('')}</div>
+  <p class="pn">Selecionado: <b>${PAT[p][1]}</b>${PAT[p][3]?' (precisa do item de padrão no tear)':''}</p></div>`:''}</div>`).join('')}
+
+function draw(){
+ try{localStorage.setItem('mxBanner',JSON.stringify(st))}catch(e){}
+ paint($('big'),st);paint($('mini'),st);
+ $('base').innerHTML=COL.map((c,i)=>`<button class="sw" data-b="${i}" style="background:${c[1]}" aria-label="Fundo ${c[2]}" aria-pressed="${i===st.b}"></button>`).join('');
+ $('cnt').textContent=`(${st.l.length}/6)`;
+ $('layers').innerHTML=layersHtml();
+ document.querySelectorAll('[data-lp]').forEach(cv=>{const [p,c]=st.l[+cv.dataset.lp];paint(cv,one(p,c))});
+ if(open>=0){const c=st.l[open][1];document.querySelectorAll('[data-pt]').forEach(cv=>paint(cv,one(+cv.dataset.pt,c)))}
+ $('add').style.display=st.l.length>=6?'none':'';
+ $('nU').textContent=hist.length||'';$('nR').textContent=fut.length||'';
+ $('undo').disabled=!hist.length;$('redo').disabled=!fut.length;
+ const code=encode(st);$('code').textContent=code;$('barCode').textContent=code;$('cmd').textContent='/clan estandarte '+code;
+ recipe()}
+
+function recipe(){
+ const dyes={},items=new Set();
+ st.l.forEach(([p,c])=>{dyes[c]=(dyes[c]||0)+1;if(PAT[p][3])items.add(PAT[p][3])});
+ const mats=[[6,'Lã '+COL[st.b][3],COL[st.b][1]],[1,'Graveto','#7a5a34']]
+  .concat(Object.entries(dyes).map(([c,n])=>[n,'Corante '+COL[c][2],COL[c][1]]));
+ $('mats').innerHTML=mats.map(m=>`<div class="mat"><b>${m[0]}</b><i style="background:${m[2]}"></i><span>${m[1]}</span></div>`).join('')
+  +[...items].map(t=>`<div class="mat warn"><b>1</b><span>${t} (não é gasto)</span></div>`).join('');
+ $('steps').innerHTML=[`<li><canvas width="26" height="48" data-u="0"></canvas><div><span class="k">Mesa de trabalho</span><p>6 lãs ${COL[st.b][3]}s + 1 graveto = estandarte ${COL[st.b][2]}.</p></div></li>`]
+  .concat(st.l.map(([p,c],i)=>`<li><canvas width="26" height="48" data-u="${i+1}"></canvas><div><span class="k">Tear · camada ${i+1}</span><p>Estandarte + corante ${COL[c][2]}${PAT[p][3]?' + padrão':''}, escolha <b>${PAT[p][1]}</b>.</p>${PAT[p][3]?`<span class="it">Precisa do item: ${PAT[p][3].split(': ')[1]}</span>`:''}</div></li>`)).join('');
+ document.querySelectorAll('#steps canvas').forEach(cv=>paint(cv,st,+cv.dataset.u))}
+
+$('presets').innerHTML=PRE.map((p,i)=>`<button class="chip" data-pre="${i}"><canvas width="26" height="48" data-pc="${i}"></canvas>${p[0]}</button>`).join('');
+document.querySelectorAll('[data-pc]').forEach(cv=>paint(cv,PRE[+cv.dataset.pc][1]));
+$('presets').onclick=e=>{const b=e.target.closest('[data-pre]');if(b){open=-1;commit(()=>{st=clone(PRE[+b.dataset.pre][1])});toast('Modelo '+PRE[+b.dataset.pre][0]+' aplicado')}};
+$('base').onclick=e=>{const b=e.target.closest('[data-b]');if(b)commit(()=>{st.b=+b.dataset.b})};
+$('layers').onclick=e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.op!=null){open=open===+d.op?-1:+d.op;draw();return}
+ if(d.mv!=null){const i=+d.mv,j=i+ +d.d;if(j>=0&&j<st.l.length){if(open===i)open=j;else if(open===j)open=i;commit(()=>{[st.l[i],st.l[j]]=[st.l[j],st.l[i]]})}return}
+ if(d.rm!=null){const i=+d.rm;open=open===i?-1:open>i?open-1:open;commit(()=>{st.l.splice(i,1)});toast('Camada removida. Toque em Voltar para desfazer.');return}
+ if(d.lc!=null&&open>=0)commit(()=>{st.l[open][1]=+d.lc});
+ if(d.pp!=null&&open>=0)commit(()=>{st.l[open][0]=+d.pp})};
+$('add').onclick=()=>{if(st.l.length<6){open=st.l.length;commit(()=>{st.l.push([PI.bo,st.b===0?15:0])})}};
+$('clear').onclick=()=>{if(st.l.length){open=-1;commit(()=>{st.l=[]});toast('Camadas limpas. Toque em Voltar para desfazer.')}};
+const undo=()=>step(hist,fut,'Não há edição anterior.');
+const redo=()=>step(fut,hist,'Não há edição à frente.');
+$('undo').onclick=undo;$('redo').onclick=redo;
+document.addEventListener('keydown',e=>{
+ if(!(e.ctrlKey||e.metaKey)||(e.target.closest&&e.target.closest('input')))return;
+ const k=e.key.toLowerCase();
+ if(k==='z'&&!e.shiftKey){e.preventDefault();undo()}
+ else if(k==='y'||(k==='z'&&e.shiftKey)){e.preventDefault();redo()}});
+const nm=()=>{$('nmShow').textContent=$('clan').value.trim()||'Seu clã';try{localStorage.setItem('mxBannerName',$('clan').value)}catch(e){}};
+try{const v=localStorage.getItem('mxBannerName');if(v!=null)$('clan').value=v}catch(e){}
+$('clan').oninput=nm;nm();
+async function cp(t,ok){try{await navigator.clipboard.writeText(t);toast(ok)}catch(e){toast('Não deu para copiar: toque no texto e copie.')}}
+$('cpCmd').onclick=()=>cp($('cmd').textContent,'Comando copiado. Cole no chat do servidor.');
+$('cpCode').onclick=()=>cp($('code').textContent,'Código copiado.');
+$('cpBar').onclick=()=>cp($('code').textContent,'Código copiado. O líder cola em Gerenciar clan → Estandarte.');
+const load=()=>{const r=decode($('inCode').value),m=$('ldMsg');
+ if(typeof r==='string'){m.textContent=r;return}
+ open=-1;commit(()=>{st=r});m.textContent='';$('inCode').value='';toast('Estandarte carregado.');scrollTo({top:0,behavior:'smooth'})};
+$('load').onclick=load;$('inCode').onkeydown=e=>{if(e.key==='Enter')load()};
+$('inCode').oninput=()=>{$('ldMsg').textContent=''};
+const h=location.hash.slice(1);if(/^MX1-[0-9A-Z-]+$/i.test(h)){const r=decode(h);if(typeof r!=='string')st=r}
+draw();
+}
+</script>
+</body>
+</html>
